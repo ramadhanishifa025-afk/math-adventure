@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ekspedisi Harta Nusantara: Game SPLTV</title>
+<meta name="claude:search" content="Game edukasi Matematika kelas X tentang SPLTV dengan petualangan 7 level. Siswa menyelesaikan soal kontekstual untuk mengalahkan musuh, mengumpulkan koin dan bintang, dengan kapten dan musuh beranimasi. Tema peta harta berwarna kuning lembut.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1b8;--bg2:#fde58a;--card:#fffbea;--ink:#3b2a1a;--mute:#6e5a43;--wood:#7a4b22;--wt:#fff6d6;--sea:#17708c;--red:#c8372d;--ok:#1f7a45;--bad:#b4402d;--line:#e3cf8f;--s1:#bfe8f5;--s2:#f4f8e6;--s3:#17708c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2214;--bg2:#1f190d;--card:#362b19;--ink:#fbeec4;--mute:#d3bf8f;--wood:#8a5a2b;--sea:#5cc2de;--red:#ef7a6c;--ok:#6fd49a;--bad:#f09a85;--line:#55452a;--s1:#25406a;--s2:#4a6a8a;--s3:#0f4a60;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a2214;--bg2:#1f190d;--card:#362b19;--ink:#fbeec4;--mute:#d3bf8f;--wood:#8a5a2b;--sea:#5cc2de;--red:#ef7a6c;--ok:#6fd49a;--bad:#f09a85;--line:#55452a;--s1:#25406a;--s2:#4a6a8a;--s3:#0f4a60;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:radial-gradient(circle at 12% 8%,var(--bg2),transparent 42%),radial-gradient(circle at 92% 65%,var(--bg2),transparent 45%),var(--bg);min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:0 14px 60px}
+[hidden]{display:none!important}
+h1,h2,.f{font-family:"Pirata One",serif;font-weight:400}
+.hud{position:sticky;top:0;z-index:20;background:var(--wood);color:#fff6d6;display:flex;gap:14px;align-items:center;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:3px solid var(--ink);font-size:.92rem}
+.hud .sp{flex:1}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:8px;padding:16px;margin:14px 0;box-shadow:5px 5px 0 var(--wood)}
+.poster{text-align:center;margin-top:24px;border-style:double;border-width:5px}
+.poster h1{font-size:clamp(2.3rem,9vw,3.8rem);line-height:1.05;margin:4px 0;color:var(--red)}
+.poster p{margin:4px 0;color:var(--mute)}
+.btn{font:inherit;font-weight:500;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:9px 20px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nd{position:relative;text-align:center;padding:12px 4px;border:3px solid var(--ink);border-radius:10px;background:var(--card);cursor:pointer;font:inherit;color:var(--ink)}
+.nd .ic{font-size:2rem;display:block}.nd small{display:block;font-size:.72rem;line-height:1.2}
+.nd.lock{filter:grayscale(1);opacity:.55;cursor:not-allowed}
+.nd.cur{border-color:var(--red);animation:pulse 1.4s ease-in-out infinite}
+.nd .hero{position:absolute;top:-34px;left:50%;margin-left:-20px}
+.scene{position:relative;height:210px;margin:14px 0;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:linear-gradient(var(--s1) 0,var(--s2) 66%,var(--s3) 66%);box-shadow:5px 5px 0 var(--wood)}
+.wv{position:absolute;left:0;right:0;bottom:0;height:70px;background:radial-gradient(circle at 12px 0,transparent 10px,rgba(255,255,255,.35) 11px,transparent 13px) 0 8px/28px 18px repeat-x,radial-gradient(circle at 12px 0,transparent 10px,rgba(255,255,255,.25) 11px,transparent 13px) 14px 34px/28px 18px repeat-x;animation:wv 3s linear infinite}
+.cl{position:absolute;top:12px;font-size:32px;opacity:.85;animation:drift 40s linear infinite}
+.act{position:absolute;bottom:36px;transition:.2s}
+#hero{left:8%}#foe{right:8%;font-size:64px;line-height:1}
+#foe.boss{font-size:92px}
+.bob{animation:bob 2.2s ease-in-out infinite}
+.lunge{animation:lunge .5s ease}.hurt{animation:hurt .5s ease}.hit{animation:hit .5s ease}.die{animation:die 1s ease forwards}
+.arm{transform-origin:48px 36px;animation:wave 1.4s ease-in-out infinite}
+.pr{position:absolute;bottom:80px;left:22%;font-size:28px;animation:fly .6s ease-in forwards}
+.hp{position:absolute;top:12px;right:10px;display:flex;gap:4px;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:3px 8px;font-size:.8rem;align-items:center}
+.pip{width:18px;height:10px;border-radius:5px;border:2px solid var(--ink);background:var(--red)}.pip.off{background:transparent}
+.tag{position:absolute;top:12px;left:10px;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:.82rem}
+.talk{display:flex;gap:10px;align-items:flex-start}
+.story{flex:1;background:color-mix(in srgb,var(--sea) 13%,transparent);border-left:5px solid var(--sea);padding:8px 12px;border-radius:0 8px 8px 0}
+.bird{font-size:2rem;animation:bob 1.6s ease-in-out infinite}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:9px 12px;margin:7px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--sea)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent);opacity:.75}
+.row{display:flex;gap:8px;max-width:360px}
+.fb{margin-top:8px;font-size:.92rem;min-height:1.3em}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.hint{display:none;background:color-mix(in srgb,#f2c14e 35%,transparent);border-left:5px solid #f2c14e;padding:7px 12px;margin:8px 0;border-radius:0 8px 8px 0}
+.stars{font-size:2.4rem;letter-spacing:6px}.stars span{display:inline-block;animation:pop .5s ease both}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.big{font-family:"Pirata One",serif;font-size:2.4rem;line-height:1.1;margin:0}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes wave{50%{transform:rotate(-40deg)}}
+@keyframes lunge{40%{transform:translateX(60px) translateY(-14px)}}
+@keyframes hurt{20%{transform:translateX(-9px);filter:drop-shadow(0 0 8px red)}50%{transform:translateX(8px)}80%{transform:translateX(-4px)}}
+@keyframes hit{30%{transform:scale(1.15) rotate(8deg);filter:brightness(1.6)}60%{transform:rotate(-6deg)}}
+@keyframes die{to{transform:translateY(40px) rotate(200deg) scale(.1);opacity:0}}
+@keyframes fly{to{left:70%;transform:rotate(540deg)}}
+@keyframes drift{from{left:-10%}to{left:110%}}
+@keyframes wv{to{background-position-x:28px,42px}}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+@keyframes pulse{50%{transform:translateY(-3px)}}
+@media(max-width:520px){.map{grid-template-columns:repeat(3,1fr)}#foe{font-size:52px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hud" id="hud" hidden><button class="btn alt" id="bk" style="padding:3px 12px">Peta</button><span id="lt" class="f" style="font-size:1.2rem"></span><span class="sp"></span><span id="hl" aria-label="Nyawa"></span><span>🪙 <b id="cn">0</b></span></div>
+<main>
+<section id="title" class="card poster">
+<p>🏝️ ⚓ 🧭</p><h1>Ekspedisi Harta Nusantara</h1>
+<p><b>Game petualangan SPLTV</b> &middot; Matematika Kelas X</p>
+<p>Guru: Syifa'iyah Ramadani</p>
+<p style="max-width:340px;margin:12px auto"><input type="text" id="sch" placeholder="Nama sekolah (isi sendiri)" aria-label="Nama sekolah"></p>
+<div class="btns"><button class="btn" id="go">Mulai berlayar</button><button class="btn alt" id="rs0">Ulang dari awal</button></div>
+<p style="font-size:.85rem;margin-top:14px">Selesaikan soal untuk menyerang musuh. Jawaban salah mengurangi nyawa. Kumpulkan bintang di 7 level.</p>
+</section>
+<section id="map" hidden><div class="card"><h2 style="margin:0 0 20px;font-size:1.8rem">Peta ekspedisi</h2><div class="map" id="mp"></div></div></section>
+<section id="play" hidden>
+<div class="scene" id="sc"><span class="cl">☁️</span><div class="wv"></div><div class="tag" id="tg"></div><div class="hp" id="hp"></div><div class="act bob" id="hero"></div><div class="act" id="foe"></div></div>
+<div class="card talk"><span class="bird" aria-hidden="true">🦜</span><div class="story" id="st"></div></div>
+<div class="card" id="qb"></div>
+</section>
+<section id="end" hidden><div class="card" style="text-align:center"><p class="big" id="et"></p><div class="stars" id="es"></div><p id="em"></p><div class="btns" id="eb"></div></div></section>
+</main>
+<script>
+var L=[
+{n:"Pasar Apung",i:"🛒",f:"🦀",s:"Di pasar apung, harga 1 kg jeruk (x), mangga (y), dan salak (z) belum ditulis. Membeli 1 kg ketiganya Rp9 ribu. Jeruk + mangga Rp5 ribu. Mangga + salak Rp7 ribu.",h:"Kurangkan persamaan x + y = 5 dari x + y + z = 9.",
+q:[{q:"Model matematika yang tepat adalah ...",o:["x+y+z=9; x+y=5; y+z=7","x+y+z=9; x+y=7; y+z=5","x+y+z=5; x+y=9; y+z=7","x+y+z=9; x+z=5; y+z=7"],e:"Tiga pernyataan menjadi x+y+z=9, x+y=5, dan y+z=7."},
+{q:"Harga 1 kg salak (z) dalam ribu rupiah adalah ...",a:4,e:"(x+y+z) − (x+y) = 9 − 5, jadi z = 4."},
+{q:"Biaya 2 kg jeruk, 1 kg mangga, dan 3 kg salak (ribu rupiah) adalah ...",a:19,e:"z=4, y=3, x=2. Maka 2·2 + 3 + 3·4 = 19."}]},
+{n:"Dermaga Nelayan",i:"⚓",f:"🦈",s:"Tiga kapal membawa x, y, dan z ton ikan (kapal A, B, C), total 12 ton. Kapal A membawa 1 ton lebih banyak dari kapal B. Kapal B membawa 1 ton lebih banyak dari kapal C.",h:"Tulis x dan y memakai z: y = z + 1 dan x = z + 2.",
+q:[{q:"Model matematika yang tepat adalah ...",o:["x+y+z=12; x−y=1; y−z=1","x+y+z=12; y−x=1; z−y=1","x+y+z=12; x+y=1; y+z=1","x+y+z=11; x−y=1; y−z=1"],e:"Selisih ditulis x − y = 1 dan y − z = 1."},
+{q:"Tangkapan kapal C (z) adalah ... ton",a:3,e:"(z+2) + (z+1) + z = 12, sehingga 3z = 9 dan z = 3."},
+{q:"Tangkapan kapal A (x) adalah ... ton",a:5,e:"x = z + 2 = 3 + 2 = 5."}]},
+{n:"Toko Oleh-oleh",i:"🧺",f:"🐊",s:"Harga lapis (x), bandeng presto (y), dan kerupuk (z) dalam puluhan ribu rupiah. (1) 1 lapis + 1 bandeng + 1 kerupuk = 10. (2) 2 lapis + 1 bandeng + 3 kerupuk = 18. (3) 1 lapis + 3 bandeng + 1 kerupuk = 20.",h:"Persamaan (3) dikurangi (1) menghilangkan x dan z sekaligus.",
+q:[{q:"Persamaan (3) dikurangi persamaan (1) menghasilkan ...",o:["2y = 10","2y = 30","y = 10","4y = 30"],e:"(x+3y+z) − (x+y+z) = 20 − 10, jadi 2y = 10."},
+{q:"Harga bandeng presto (y) dalam puluhan ribu adalah ...",a:5,e:"2y = 10, jadi y = 5."},
+{q:"Harga lapis (x) dalam puluhan ribu adalah ...",a:2,e:"x + z = 5 dan 2x + 3z = 13. Dari sini z = 3 dan x = 2."}]},
+{n:"Gerbang Bromo",i:"🌋",f:"🦅",s:"Harga tiket dewasa (x), anak (y), pelajar (z) dalam ribu rupiah. Rombongan 1: 3 dewasa, 2 anak, 1 pelajar = 70. Rombongan 2: 2 dewasa, 3 anak, 2 pelajar = 70. Rombongan 3: 1 dewasa, 1 anak, 3 pelajar = 40.",h:"Hilangkan x: (1) − 3×(3) dan (2) − 2×(3).",
+q:[{q:"Model untuk rombongan 2 adalah ...",o:["2x+3y+2z=70","3x+2y+z=70","2x+3y+2z=40","x+y+3z=70"],e:"2 dewasa, 3 anak, 2 pelajar dengan total 70 menjadi 2x + 3y + 2z = 70."},
+{q:"Harga tiket dewasa (x) dalam ribu rupiah adalah ...",a:15,e:"(1)−3(3): y+8z=50. (2)−2(3): y−4z=−10. Kurangkan: 12z=60, z=5, y=10, x=15."},
+{q:"Biaya 4 dewasa, 2 anak, dan 2 pelajar (ribu rupiah) adalah ...",a:90,e:"4·15 + 2·10 + 2·5 = 60 + 20 + 10 = 90."}]},
+{n:"Gudang Peti",i:"📦",f:"🦂",s:"Peti harta berbentuk balok dengan panjang p, lebar l, dan tinggi t (dm). Jumlah p + l + t = 18. Panjang 2 dm lebih pendek dari jumlah lebar dan tinggi. Lebar 2 dm lebih panjang dari tinggi.",h:"Dari p = l + t − 2, ganti l + t pada persamaan jumlah.",
+q:[{q:"Model matematika yang tepat adalah ...",o:["p+l+t=18; p=l+t−2; l=t+2","p+l+t=18; p=l+t+2; l=t+2","p+l+t=18; p=l+t−2; t=l+2","p+l+t=16; p=l+t−2; l=t+2"],e:"'Lebih pendek 2' berarti p = l + t − 2, dan 'lebih panjang 2' berarti l = t + 2."},
+{q:"Panjang peti (p) adalah ... dm",a:8,e:"l + t = p + 2, maka 2p + 2 = 18 dan p = 8."},
+{q:"Volume peti (dm³) adalah ...",a:192,e:"l + t = 10 dan l − t = 2, jadi l = 6 dan t = 4. Volume = 8·6·4 = 192."}]},
+{n:"Brankas Kelas",i:"🏦",f:"🐍",s:"Tabungan tiga siswa: Ayu (x), Dika (y), dan Eko (z) berjumlah Rp450 ribu. Tabungan Ayu dua kali tabungan Eko. Tabungan Dika Rp50 ribu lebih sedikit dari Ayu.",h:"Nyatakan x dan y dalam z, lalu substitusi.",
+q:[{q:"Model matematika yang tepat adalah ...",o:["x+y+z=450; x=2z; y=x−50","x+y+z=450; z=2x; y=x−50","x+y+z=450; x=2z; y=x+50","x+y+z=400; x=2z; y=x−50"],e:"Ayu dua kali Eko: x = 2z. Dika lebih sedikit 50: y = x − 50."},
+{q:"Tabungan Eko (z) dalam ribu rupiah adalah ...",a:100,e:"2z + (2z − 50) + z = 450, sehingga 5z = 500 dan z = 100."},
+{q:"Tabungan Dika (y) dalam ribu rupiah adalah ...",a:150,e:"x = 200, jadi y = 200 − 50 = 150."}]},
+{n:"Sarang Kraken",i:"💎",f:"🐙",boss:1,s:"Penjaga harta memberi petunjuk berat koin emas (x), perak (y), perunggu (z) dalam gram. (1) Dua emas dan tiga perak lebih berat 13 gram dari satu perunggu. (2) Satu emas dan dua perunggu lebih berat 9 gram dari satu perak. (3) 3 emas + 1 perak + 1 perunggu = 18 gram.",h:"Jumlahkan (1) dan (2), lalu bandingkan dengan (3) untuk mencari y.",
+q:[{q:"Pernyataan (2) dimodelkan sebagai ...",o:["x − y + 2z = 9","x + y + 2z = 9","2x − y + z = 9","x − y + 2z = −9"],e:"Emas + 2 perunggu − perak = 9, jadi x − y + 2z = 9."},
+{q:"Berat koin emas (x) dalam gram adalah ...",a:3,e:"(1)+(2): 3x+2y+z=22. Kurangi (3): y=4. Lalu 2x−z=1 dan 3x+z=14, jadi x=3, z=5."},
+{q:"Berat 5 emas, 2 perak, dan 1 perunggu (gram) adalah ...",a:28,e:"x=3, y=4, z=5. Maka 15 + 8 + 5 = 28."}]}];
+var $=function(i){return document.getElementById(i)},S={lv:0,qi:0,hp:3,miss:0,coins:0,stars:[],unl:1},cur=0,key="spltv7";
+try{var sv=JSON.parse(localStorage.getItem(key));if(sv){S.coins=sv.coins||0;S.stars=sv.stars||[];S.unl=sv.unl||1}}catch(e){}
+function save(){try{localStorage.setItem(key,JSON.stringify({coins:S.coins,stars:S.stars,unl:S.unl}))}catch(e){}}
+function hero(c){return '<svg viewBox="0 0 60 70" width="64" height="74" aria-hidden="true"><g class="arm"><rect x="44" y="34" width="8" height="18" rx="4" fill="#f4c9a0"/></g><rect x="14" y="36" width="30" height="26" rx="8" fill="'+c+'" stroke="#3b2a1a" stroke-width="2.5"/><circle cx="29" cy="24" r="15" fill="#f4c9a0" stroke="#3b2a1a" stroke-width="2.5"/><path d="M13 22q16-22 32 0q-16-6-32 0z" fill="#c8372d" stroke="#3b2a1a" stroke-width="2.5"/><circle cx="24" cy="26" r="2" fill="#3b2a1a"/><circle cx="34" cy="26" r="2" fill="#3b2a1a"/><path d="M23 32q6 5 12 0" fill="none" stroke="#3b2a1a" stroke-width="2.2" stroke-linecap="round"/></svg>'}
+function view(id){["title","map","play","end"].forEach(function(x){$(x).hidden=x!==id});$("hud").hidden=id==="title";window.scrollTo(0,0);$("cn").textContent=S.coins}
+function hud(){$("hl").textContent="❤️".repeat(S.hp)+"🖤".repeat(3-S.hp);$("cn").textContent=S.coins}
+function anim(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(function(){el.classList.remove(c)},1000)}
+function drawMap(){var h="";L.forEach(function(l,i){var lk=i>=S.unl,st=S.stars[i]||0;h+='<button class="nd'+(lk?" lock":"")+(i===S.unl-1&&S.unl<=7?" cur":"")+'" data-i="'+i+'"'+(lk?" disabled":"")+'>'+(i===Math.min(S.unl,7)-1?'<span class="hero bob">'+hero("#2d7fd3").replace('width="64" height="74"','width="40" height="46"')+'</span>':"")+'<span class="ic">'+(lk?"🔒":l.i)+'</span><b class="f" style="font-size:1.05rem">Level '+(i+1)+'</b><small>'+l.n+'</small><small>'+(st?"⭐".repeat(st):"&nbsp;")+'</small></button>'});
+$("mp").innerHTML=h;$("mp").querySelectorAll(".nd").forEach(function(b){b.onclick=function(){start(+b.dataset.i)}});view("map")}
+function pips(){var n=3-S.qi;$("hp").innerHTML="Musuh "+[0,1,2].map(function(i){return '<span class="pip'+(i<n?"":" off")+'"></span>'}).join("")}
+function start(i){cur=i;var l=L[i];S.qi=0;S.hp=3;S.miss=0;$("lt").textContent="Level "+(i+1);$("tg").textContent=l.i+" "+l.n;
+$("hero").innerHTML=hero("#2d7fd3");var f=$("foe");f.textContent=l.f;f.className="act bob"+(l.boss?" boss":"");f.style.animationDelay="-1s";
+$("st").innerHTML=l.s+'<div style="margin-top:8px"><button class="btn alt" id="hb" style="padding:3px 12px;font-size:.85rem">Petunjuk 🦜</button></div><div class="hint" id="ht">'+l.h+'</div>';
+$("hb").onclick=function(){$("ht").style.display=$("ht").style.display==="block"?"none":"block"};hud();pips();view("play");ask()}
+function ask(){var l=L[cur],q=l.q[S.qi],b=$("qb"),h='<b>Soal '+(S.qi+1)+' dari 3. '+q.q+'</b>';
+if(q.o){var o=q.o.map(function(t,i){return{t:t,k:i===0}}).sort(function(){return Math.random()-.5});o.forEach(function(x,j){h+='<button class="opt" data-k="'+(x.k?1:0)+'">'+x.t+'</button>'})}
+else h+='<div class="row" style="margin-top:10px"><input type="number" id="in" inputmode="numeric" placeholder="Jawabanmu" aria-label="Jawaban"><button class="btn" id="ck">Serang</button></div>';
+b.innerHTML=h+'<div class="fb" id="fb"></div>';
+if(q.o)b.querySelectorAll(".opt").forEach(function(x){x.onclick=function(){if(+x.dataset.k){x.classList.add("ok");b.querySelectorAll(".opt").forEach(function(y){y.disabled=true});good(q)}else{x.classList.add("bad");x.disabled=true;bad(q)}}});
+else{$("ck").onclick=function(){if($("in").value==="")return;if(+$("in").value===q.a){$("in").disabled=true;$("ck").disabled=true;good(q)}else bad(q)};$("in").onkeydown=function(e){if(e.key==="Enter")$("ck").click()}}}
+function good(q){var p=document.createElement("span");p.className="pr";p.textContent="🪙";$("sc").appendChild(p);anim($("hero"),"lunge");
+setTimeout(function(){p.remove();anim($("foe"),"hit");S.qi++;pips();S.coins+=10;hud();var last=S.qi===3,f=$("fb");f.className="fb ok";f.textContent="Serangan tepat! +10 koin. "+q.e;
+if(last){$("foe").classList.add("die");setTimeout(done,1300)}else{var b=document.createElement("button");b.className="btn";b.style.marginTop="10px";b.textContent="Soal berikutnya";b.onclick=ask;$("qb").appendChild(b)}},600)}
+function bad(q){S.miss++;S.hp--;hud();anim($("hero"),"hurt");var f=$("fb");f.className="fb bad";
+if(S.hp<=0){f.textContent="Nyawa habis. "+q.e;setTimeout(done,1600)}else f.textContent="Belum tepat, 1 nyawa hilang. Buka petunjuk 🦜 lalu coba lagi."}
+function done(){var w=S.hp>0,st=w?(S.miss===0?3:S.miss===1?2:1):0,b="";
+if(w){S.coins+=st*5;S.stars[cur]=Math.max(S.stars[cur]||0,st);S.unl=Math.max(S.unl,Math.min(cur+2,7));save()}
+$("et").textContent=w?(cur===6?"Harta Nusantara ditemukan!":"Level "+(cur+1)+" selesai!"):"Kapal tenggelam!";
+$("es").innerHTML=w?[1,2,3].map(function(i){return '<span style="animation-delay:'+i*.25+'s">'+(i<=st?"⭐":"☆")+'</span>'}).join(""):"💀";
+var tot=S.stars.reduce(function(a,c){return a+(c||0)},0);
+$("em").textContent=w?(cur===6?"Total "+tot+" dari 21 bintang dan "+S.coins+" koin. Pangkat: "+(tot>=19?"Laksamana Nusantara":tot>=14?"Navigator Handal":"Kapten Muda")+".":"Koin kamu sekarang "+S.coins+". Lanjut ke pulau berikutnya!"):"Pelajari petunjuk dari burung beo, lalu coba lagi.";
+b='<button class="btn alt" id="e1">Ulangi level</button><button class="btn alt" id="e2">Peta</button>';if(w&&cur<6)b+='<button class="btn" id="e3">Level berikutnya</button>';
+$("eb").innerHTML=b;$("e1").onclick=function(){start(cur)};$("e2").onclick=drawMap;if($("e3"))$("e3").onclick=function(){start(cur+1)};view("end")}
+$("go").onclick=drawMap;$("bk").onclick=drawMap;
+$("rs0").onclick=function(){S={lv:0,qi:0,hp:3,miss:0,coins:0,stars:[],unl:1};save();drawMap()};
+</script>
+</body>
+</html>
